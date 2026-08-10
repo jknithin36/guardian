@@ -8,6 +8,7 @@ import {
   UserMultiple02Icon,
   MedicineBottle01Icon,
   Calendar03Icon,
+  BubbleChatSparkIcon,
   Settings01Icon,
   UserGroupIcon,
 } from "@hugeicons/core-free-icons";
@@ -35,6 +36,11 @@ const navItems = [
     title: "Appointments",
     href: "/dashboard/appointments",
     icon: Calendar03Icon,
+  },
+  {
+    title: "Assistant",
+    href: "/dashboard/assistant",
+    icon: BubbleChatSparkIcon,
   },
 ];
 

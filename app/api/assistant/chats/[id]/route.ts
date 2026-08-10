@@ -25,3 +25,12 @@ export async function GET(
     activeStreamId: chat.activeStreamId,
   });
 }
+
+/**
+ * Load the Existing chat
+ * check the session andextract user
+ * Read the Dynamic Route id
+ * use readAssiatnat function we created in lib folder and Load the chat safely
+ * return data
+ * the agent is anseersing it recives activeStreamId with redis if no just null
+ */

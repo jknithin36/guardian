@@ -1,3 +1,20 @@
+/**
+ * Accept the new User message, run the Assisnat, stream the answer,save the conversation and prepare resume stream support.
+ * check the user logged-in
+ * read chatId from the url
+ * read the new User message form request body
+ * Load the chat form databse
+ * save the user message
+ * start the Ai stream
+ * convert ai stream to Ai sdk Ui Stream
+ * save activeStreamId for resume
+ * save final message when stream ends
+ *
+ * two kinds of storage happeing here
+ * postgres -- permanent chat messages
+ * redis Temporary active stream chunks
+ */
+
 import { readAssistantChat, saveAssistantChat } from "@/lib/chat-store";
 import { getResumableStreamContext } from "@/lib/resumable-stream";
 import { streamGuardianAssistant } from "@/lib/assistant-agent";
@@ -71,15 +88,26 @@ export async function POST(
       }),
       async consumeSseStream({ stream }) {
         const streamId = generateId();
-        const streamContext = getResumableStreamContext();
-
-        await streamContext.createNewResumableStream(streamId, () => stream);
 
         await saveAssistantChat({
           id: chat.id,
           userId: session.user.id,
           activeStreamId: streamId,
         });
+
+        try {
+          const streamContext = getResumableStreamContext();
+
+          await streamContext.createNewResumableStream(streamId, () => stream);
+        } catch (error) {
+          console.error("Resumable stream error:", error);
+
+          await saveAssistantChat({
+            id: chat.id,
+            userId: session.user.id,
+            activeStreamId: null,
+          });
+        }
       },
     });
   } catch (error) {

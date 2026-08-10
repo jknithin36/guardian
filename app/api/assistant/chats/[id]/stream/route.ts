@@ -32,3 +32,14 @@ export async function GET(
     headers: UI_MESSAGE_STREAM_HEADERS,
   });
 }
+
+/**
+ * If the Browser Reloads While the assistant is still answering, the endpoints connects to same running stream
+ * check if user is loggedin
+ * Read chat id from url
+ * Load the cluent safely
+ * check if chat has active stream id
+ * if no active stream, return 204
+ * if active stream exists, resume it from redis
+ * reyitn the stream to frontend
+ */

@@ -16,3 +16,11 @@ export async function POST() {
     messages: chat.messages,
   });
 }
+
+/**
+ * When We need a Fresh Conversatin we call this route - Empty New chat
+ * Get the currrent Session
+ * Edge Case - Reject unautentcated users
+ * Create a Empty Chat
+ * Return ChatId to Frontend
+ */
